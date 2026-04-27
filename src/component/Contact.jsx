@@ -5,13 +5,18 @@ function Contact() {
     const [email,setEmail]=useState('')
     const [message,setMessage]=useState('')
 
-    const handleSubmit=()=>{
+    const handleSubmit=(data)=>{
         event.preventDefault()
+        if(!email.endsWith("krmu.edu.in")) {
+            alert("Invalid Email")
+            return
+        }
+        console.log(data)
         console.log(name,email,message)
     }
   return (
     <div>
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={()=>handleSubmit("Sample String")}>
         <input type="text" placeholder='Enter your name' value={name} onChange={(e)=>setName(e.target.value)}/>
         <input type="email" placeholder='Enter your email' value={email}  onChange={(e)=>setEmail(e.target.value)}/>
         <textarea placeholder='Enter your message' value={message}  onChange={(e)=>setMessage(e.target.value)}/>
